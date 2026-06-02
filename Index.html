@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IXH LEGACY | DEFINITIVE EDITION BY KYY</title>
+
+    <!-- External Frameworks -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Tailwind Configuration for Neobrutalism theme extension -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        neoBg: '#FDF6EB',
+                        neoBlack: '#000000',
+                        neoYellow: '#FFDE4D',
+                        neoOrange: '#FF9F29',
+                        neoGreen: '#38E54D',
+                        neoBlue: '#2192FF',
+                        neoPink: '#FF8B94',
+                        neoPurple: '#C084FC',
+                        neoRed: '#FF4A4A',
+                    },
+                    fontFamily: {
+                        space: ['Space Grotesk', 'sans-serif'],
+                        mont: ['Montserrat', 'sans-serif'],
+                        jakarta: ['Plus Jakarta Sans', 'sans-serif'],
+                        jp: ['Noto Serif JP', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Premium Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;400;600;800&family=Noto+Serif+JP:wght@900&family=Space+Grotesk:wght@300;400;500;700;900&family=Montserrat:wght@400;700;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #FDF6EB;
+            --text: #000000;
+            --border: #000000;
+            --color-yellow: #FFDE4D;
+            --color-orange: #FF9F29;
+            --color-green: #38E54D;
+            --color-blue: #2192FF;
+            --color-pink: #FF8B94;
+            --color-purple: #C084FC;
+            --color-red: #FF4A4A;
+        }
+
+        /* Smooth Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+            border-left: 3px solid #000;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-yellow);
+            border: 3px solid #000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+            /* Dot Matrix Background Pattern */
+            background-image: radial-gradient(rgba(0, 0, 0, 0.15) 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+        }
+
+        /* Typography */
+        .huge-title {
+            font-size: clamp(2rem, 8vw, 7.5rem);
+            line-height: 0.9;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+        }
+
+        /* === PREMIUM HERO TITLE SYSTEM === */
+
+        /* Animated Gradient Background for title container */
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Glitch flicker for the main title */
+        @keyframes glitchFlicker {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: translate(0);
+            }
+
+            7% {
+                opacity: 0.85;
+                transform: translate(-2px, 1px);
+            }
+
+            10% {
+                opacity: 1;
+                transform: translate(0);
+            }
+
+            27% {
+                opacity: 0.9;
+                transform: translate(1px, -1px);
+            }
+
+            30% {
+                opacity: 1;
+                transform: translate(0);
+            }
+
+            55% {
+                opacity: 0.95;
+                transform: translate(-1px, 0);
+            }
+
+            57% {
+                opacity: 1;
+                transform: translate(0);
+            }
+        }
+
+        /* Text shimmer sweep */
+        @keyframes shimmerSweep {
+            0% {
+                background-position: -200% center;
+            }
+
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+        /* Floating particle animation */
+        @keyframes floatParticle {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.7;
+            }
+
+            25% {
+                transform: translateY(-18px) rotate(90deg);
+                opacity: 1;
+            }
+
+            50% {
+                transform: translateY(-8px) rotate(180deg);
+                opacity: 0.5;
+            }
+
+            75% {
+                transform: translateY(-22px) rotate(270deg);
+                opacity: 0.9;
+            }
+        }
+
+        /* Pulsing glow ring */
+        @keyframes pulseRing {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 222, 77, 0.5);
+            }
+
+            50% {
+                box-shadow: 0 0 0 12px rgba(255, 222, 77, 0);
+            }
+        }
+
+        /* Subtle bounce for subtitle */
+        @keyframes subtleBounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-4px);
+            }
+        }
+
+        .hero-title-container {
+            position: relative;
+        }
+
+        /* Particles floating around the title */
+        .hero-particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border: 2px solid #000;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .hero-particle:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            background: var(--color-yellow);
+            animation: floatParticle 3s ease-in-out infinite;
+        }
+
+        .hero-particle:nth-child(2) {
+            top: 20%;
+            right: 8%;
+            background: var(--color-pink);
+            animation: floatParticle 3.5s ease-in-out infinite 0.5s;
+            border-radius: 50%;
+        }
+
+        .hero-particle:nth-child(3) {
+            bottom: 15%;
+            left: 10%;
+            background: var(--color-green);
+            animation: floatParticle 4s ease-in-out infinite 1s;
+        }
+
+        .hero-particle:nth-child(4) {
+            bottom: 25%;
+            right: 5%;
+            background: var(--color-purple);
+            animation: floatParticle 3.2s ease-in-out infinite 0.3s;
+            border-radius: 50%;
+        }
+
+        .hero-particle:nth-child(5) {
+            top: 50%;
+            left: 2%;
+            background: var(--color-orange);
+            animation: floatParticle 3.8s ease-in-out infinite 0.8s;
+        }
+
+        .hero-particle:nth-child(6) {
+            top: 40%;
+            right: 3%;
+            background: var(--color-blue);
+            animation: floatParticle 4.2s ease-in-out infinite 1.2s;
+            border-radius: 50%;
+        }
+
+        /* Main animated title box */
+        .hero-title-box {
+            background: linear-gradient(135deg, #FFDE4D, #FF9F29, #FF8B94, #C084FC, #2192FF, #38E54D, #FFDE4D);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-title-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            background-size: 200% 100%;
+            animation: shimmerSweep 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        /* Glitch layer */
+        .hero-glitch-layer {
+            animation: glitchFlicker 6s ease-in-out infinite;
+        }
+
+        /* Animated Title Lettering */
+        #animated-title span {
+            display: inline-block;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), color 0.2s ease, text-shadow 0.2s ease;
+            cursor: pointer;
+            text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.15);
+        }
+
+        #animated-title span:hover {
+            transform: translateY(-15px) scale(1.25) rotate(8deg);
+            color: var(--color-red);
+            text-shadow: 4px 4px 0px rgba(0, 0, 0, 0.25), 0 0 20px rgba(255, 74, 74, 0.3);
+        }
+
+        /* Typing cursor blink for the studio tag */
+        @keyframes cursorBlink {
+
+            0%,
+            100% {
+                border-right-color: transparent;
+            }
+
+            50% {
+                border-right-color: #000;
+            }
+        }
+
+        .studio-tag {
+            border-right: 3px solid #000;
+            animation: cursorBlink 1s step-end infinite;
+            padding-right: 4px;
+        }
+
+        /* Version badge pulse */
+        .version-badge {
+            animation: pulseRing 2s ease-in-out infinite;
+        }
+
+        /* === FOOTER CREDITS SYSTEM === */
+        .footer-credit-card {
+            background: #ffffff;
+            border: 3px solid #000000;
+            box-shadow: 4px 4px 0px #000000;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            padding: 12px 16px;
+            text-align: center;
+        }
+
+        .footer-credit-card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px #000000;
+        }
+
+        .footer-divider {
+            height: 3px;
+            background: repeating-linear-gradient(90deg, #000 0px, #000 8px, transparent 8px, transparent 14px);
+        }
+
+        /* Member Grid System */
+        .member-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        @media (min-width: 640px) {
+            .member-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 768px) {
+            .member-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .member-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+
+        /* Member Card Styling */
+        .member-card {
+            aspect-ratio: 3/4;
+            background: #ffffff;
+            border: 3px solid #000000;
+            box-shadow: 4px 4px 0px #000000;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s ease;
+        }
+
+        .member-card:hover {
+            transform: translate(-5px, -5px);
+            box-shadow: 9px 9px 0px #000000;
+            z-index: 10;
+        }
+
+        .member-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: filter 0.4s ease;
+        }
+
+        .border-top-black {
+            border-top: 3px solid #000000;
+        }
+
+        .border-bottom-black {
+            border-bottom: 3px solid #000000;
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        @media (min-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .gallery-grid {
+                grid-template-columns: repeat(6, 1fr);
+            }
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            background: #ffffff;
+            border: 3px solid #000000;
+            box-shadow: 4px 4px 0px #000000;
+            padding: 8px 8px 24px 8px;
+            /* Polaroid Style Layout */
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05) rotate(0deg) !important;
+            box-shadow: 8px 8px 0px #000000;
+            z-index: 10;
+        }
+
+        /* Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Achievement Box */
+        .achieve-box {
+            background: #ffffff;
+            border: 3px solid #000000;
+            box-shadow: 4px 4px 0px #000000;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .achieve-box:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 7px 7px 0px #000000;
+        }
+
+        /* Marquee Banner animation */
+        @keyframes marquee {
+            0% {
+                transform: translateX(0%);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .marquee-content {
+            display: inline-flex;
+            animation: marquee 20s linear infinite;
+            width: max-content;
+        }
+
+        /* Shake Animation for incorrect answer */
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0) rotate(-1.5deg);
+            }
+
+            20%,
+            60% {
+                transform: translateX(-8px) rotate(-1.5deg);
+            }
+
+            40%,
+            80% {
+                transform: translateX(8px) rotate(-1.5deg);
+            }
+        }
+
+        .shake-element {
+            animation: shake 0.4s ease-in-out;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Gatekeeper Math Verification Screen -->
+    <div id="gatekeeper"
+        class="fixed inset-0 bg-[#FF8B94] z-[10000] flex flex-col items-center justify-center text-center px-6 border-b-8 border-black">
+        <div id="gatekeeper-card"
+            class="bg-white border-4 border-black p-8 shadow-[8px_8px_0px_#000] rotate-[-1.5deg] max-w-lg w-full flex flex-col items-center">
+            <div
+                class="text-black font-space text-4xl mb-4 font-black tracking-tighter bg-[#FFDE4D] border-2 border-black inline-block px-4 py-1.5 shadow-[3px_3px_0px_#000] rotate-[1deg]">
+                VERIFICATION</div>
+
+            <p class="font-space text-sm font-bold text-black leading-relaxed mb-4 mt-2">
+                Lakukan verifikasi sebelum masuk dengan mengerjakan soal berikut ini:
+            </p>
+
+            <!-- Math Question in outline neon styling -->
+            <div class="bg-white border-4 border-black py-4 px-6 my-2 shadow-[5px_5px_0px_#000] rotate-[-1deg] w-full">
+                <span class="font-space font-black text-2xl md:text-3xl text-black block tracking-normal select-none">
+                    5 × 6 × 77 × 8 × 999 × 0
+                </span>
+            </div>
+
+            <!-- Form -->
+            <form id="gatekeeper-form" class="mt-4 flex flex-col gap-4 w-full">
+                <input type="text" id="gatekeeper-answer"
+                    class="bg-[#FDF6EB] border-3 border-black p-3 font-space font-black text-center text-xl focus:outline-none focus:bg-white placeholder-black/50"
+                    placeholder="Masukkan jawaban..." required autocomplete="off">
+
+                <!-- Incorrect Answer Warning Alert -->
+                <div id="gatekeeper-error"
+                    class="hidden bg-[#FF4A4A] text-black font-space font-black text-sm border-3 border-black py-2.5 px-4 shadow-[3px_3px_0px_#000]">
+                    ⚠️ JAWABAN MU SALAH, ULANGI SAMPAI BISA!
+                </div>
+
+                <button type="submit"
+                    class="bg-[#38E54D] text-black font-space font-black py-3 border-3 border-black shadow-[4px_4px_0px_#000] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_#000] transition-all text-lg flex items-center justify-center gap-2">
+                    VERIFIKASI ➔
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Preloader with Neobrutalism Design -->
+    <div id="loader"
+        class="fixed inset-0 bg-[#FFDE4D] z-[9999] flex flex-col items-center justify-center text-center px-6 border-b-8 border-black">
+        <div class="bg-white border-4 border-black p-8 shadow-[8px_8px_0px_#000] rotate-[-1.5deg] max-w-md w-full">
+            <div class="text-black font-space text-7xl mb-2 font-black tracking-tighter">九H</div>
+            <p class="font-space text-[12px] tracking-[0.3em] text-black font-black uppercase mb-8">INITIALIZING
+                HERITAGE...</p>
+
+            <!-- Progress Bar -->
+            <div class="w-full h-8 bg-white border-4 border-black relative overflow-hidden mb-6">
+                <div id="loader-progress"
+                    class="h-full bg-[#38E54D] w-0 border-r-4 border-black transition-all duration-300"></div>
+            </div>
+
+            <!-- Boot Output Box -->
+            <div
+                class="bg-[#FDF6EB] border-2 border-black p-3 font-mono text-[11px] text-left text-black h-24 overflow-hidden flex flex-col justify-end">
+                <div id="loader-log-container" class="space-y-1">
+                    <div class="text-green-600 font-bold">> SYSTEM ONLINE</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav
+        class="fixed top-4 left-4 right-4 z-[1000] bg-white border-4 border-black shadow-[4px_4px_0px_#000] p-4 flex justify-between items-center">
+        <!-- Class Branding -->
+        <div
+            class="font-space text-2xl font-black text-black bg-[#FFDE4D] border-2 border-black px-3 py-1 shadow-[2px_2px_0px_#000] rotate-[-1.5deg]">
+            九H</div>
+
+        <div class="flex items-center gap-2 md:gap-4 font-space text-[10px] md:text-[13px] font-black uppercase">
+            <!-- Nav Links -->
+            <a href="#guru"
+                class="nav-link bg-[#38E54D] text-black border-2 border-black px-3 py-1.5 shadow-[2px_2px_0px_#000] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[4px_4px_0px_#000] transition-all"
+                data-translate="nav_guide">Our Guide</a>
+            <a href="#struktur"
+                class="nav-link bg-[#FF8B94] text-black border-2 border-black px-3 py-1.5 shadow-[2px_2px_0px_#000] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[4px_4px_0px_#000] transition-all"
+                data-translate="nav_struktur">Struktur</a>
+            <a href="#roster"
+                class="nav-link bg-[#C084FC] text-black border-2 border-black px-3 py-1.5 shadow-[2px_2px_0px_#000] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[4px_4px_0px_#000] transition-all"
+                data-translate="nav_roster">Siswa</a>
+            <a href="#album"
+                class="nav-link bg-[#2192FF] text-white border-2 border-black px-3 py-1.5 shadow-[2px_2px_0px_#000] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[4px_4px_0px_#000] transition-all"
+                data-translate="nav_album">Album</a>
+
+            <!-- Language Dropdown -->
+            <div class="relative inline-block text-left" id="lang-selector">
+                <button
+                    class="bg-[#FFDE4D] text-black border-2 border-black px-2.5 py-1.5 shadow-[2px_2px_0px_#000] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[4px_4px_0px_#000] transition-all flex items-center gap-1">
+                    🌐 <span id="current-lang">ID</span> ▾
+                </button>
+                <div id="lang-dropdown"
+                    class="hidden absolute right-0 mt-2 w-32 bg-white border-3 border-black shadow-[4px_4px_0px_#000] z-[1100] font-space font-black text-xs uppercase">
+                    <a href="#" class="block px-3 py-2 border-b-2 border-black hover:bg-[#FF8B94] text-black"
+                        onclick="changeLanguage('id', event)">Indonesia</a>
+                    <a href="#" class="block px-3 py-2 border-b-2 border-black hover:bg-[#FF8B94] text-black"
+                        onclick="changeLanguage('ms', event)">Melayu</a>
+                    <a href="#" class="block px-3 py-2 border-b-2 border-black hover:bg-[#FF8B94] text-black"
+                        onclick="changeLanguage('en', event)">English</a>
+                    <a href="#" class="block px-3 py-2 border-b-2 border-black hover:bg-[#FF8B94] text-black text-right"
+                        onclick="changeLanguage('ar', event)">العربية</a>
+                    <a href="#" class="block px-3 py-2 border-b-2 border-black hover:bg-[#FF8B94] text-black"
+                        onclick="changeLanguage('ja', event)">日本語</a>
+                    <a href="#" class="block px-3 py-2 border-b-2 border-black hover:bg-[#FF8B94] text-black"
+                        onclick="changeLanguage('ko', event)">한국어</a>
+                    <a href="#" class="block px-3 py-2 hover:bg-[#FF8B94] text-black"
+                        onclick="changeLanguage('zh', event)">中文</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Lightbox Modal for Gallery -->
+    <div id="lightbox"
+        class="fixed inset-0 bg-black/90 z-[10000] hidden flex items-center justify-center p-4 cursor-pointer"
+        onclick="closeLightbox()">
+        <div class="max-w-4xl w-full bg-white border-4 border-black p-2 shadow-[10px_10px_0px_#FFDE4D] relative"
+            onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()"
+                class="absolute -top-6 -right-6 bg-neoRed text-white border-4 border-black px-4 py-2 font-black shadow-[4px_4px_0px_#000] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">X</button>
+            <img id="lightbox-img" src=""
+                class="w-full h-auto border-2 border-black max-h-[85vh] object-contain bg-neoBg">
+        </div>
+    </div>
+
+    <main class="relative z-10">
+
+        <!-- 1. HERO SECTION — Premium Animated Design -->
+        <section class="min-h-screen flex flex-col items-center justify-center px-6 pt-32 pb-16 relative">
+            <div class="text-center max-w-5xl flex flex-col items-center hero-title-container">
+
+                <!-- Floating Particles -->
+                <div class="hero-particle"></div>
+                <div class="hero-particle"></div>
+                <div class="hero-particle"></div>
+                <div class="hero-particle"></div>
+                <div class="hero-particle"></div>
+                <div class="hero-particle"></div>
+
+                <h1
+                    class="huge-title font-space font-black text-black tracking-tight select-none flex flex-col items-center">
+                    <!-- Welcome banner with gradient animation -->
+                    <span
+                        class="block text-3xl md:text-5xl uppercase mb-4 font-bold bg-[#C084FC] text-black border-2 border-black px-4 py-1.5 shadow-[3px_3px_0px_#000] rotate-[-1deg] translate-y-2"
+                        data-translate="hero_welcome_banner">
+                        WELCOME TO
+                    </span>
+
+                    <!-- Main title: gradient box + glitch + shimmer -->
+                    <div
+                        class="hero-title-box border-4 border-black px-6 py-5 my-3 shadow-[8px_8px_0px_#000] rotate-[1deg] relative">
+                        <span id="animated-title"
+                            class="hero-glitch-layer inline-flex flex-wrap justify-center gap-1 md:gap-3 text-black text-4xl md:text-7xl lg:text-8xl font-black italic relative z-10">
+                        </span>
+                    </div>
+                </h1>
+
+                <!-- Infinite Marquee Text Banner -->
+                <div
+                    class="w-full bg-[#FFDE4D] border-4 border-black my-12 py-3 overflow-hidden shadow-[6px_6px_0px_#000] rotate-[-1.5deg] select-none">
+                    <div
+                        class="marquee-content font-space font-black text-lg md:text-xl uppercase tracking-widest flex gap-8 whitespace-nowrap text-black">
+                        <span>• IX-H • WE ARE THE CHAMPIONS • 43 SOULS ONE ERA • EXCELLENCE ONLY • STUDY
+                            HARD PLAY HARD •</span>
+                        <span>• IX-H • WE ARE THE CHAMPIONS • 43 SOULS ONE ERA • EXCELLENCE ONLY • STUDY
+                            HARD PLAY HARD •</span>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex flex-col items-center reveal">
+                    <p class="text-black bg-white border-3 border-black p-5 font-space font-bold max-w-xl mx-auto leading-relaxed text-sm md:text-base mb-8 shadow-[5px_5px_0px_#000]"
+                        data-translate="hero_desc">
+                        Welcome to IX-H and witness our journey beyond the ordinary, where every soul contributes to the
+                        legacy we build.
+                    </p>
+                    <a href="#roster"
+                        class="bg-[#38E54D] text-black font-space font-black text-lg border-4 border-black px-8 py-4 shadow-[6px_6px_0px_#000] hover:translate-x-[-3px] hover:translate-y-[-3px] hover:shadow-[9px_9px_0px_#000] transition-all"
+                        data-translate="hero_btn">
+                        EXPLORE THE ROSTER ➔
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. PESAN UNTUK BU ARIS -->
+        <section id="guru" class="py-24 px-6 bg-[#FF8B94] border-t-4 border-b-4 border-black">
+            <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <!-- Polaroid Style Frame -->
+                    <div class="bg-white border-4 border-black p-4 shadow-[8px_8px_0px_#000] rotate-[-1.5deg]">
+                        <div class="border-2 border-black overflow-hidden bg-black aspect-[3/4]">
+                            <img src="https://i.postimg.cc/kXmBdTzr/Whats-App-Image-2026-05-21-at-16-27-07.jpg"
+                                class="w-full h-full object-cover grayscale contrast-125 hover:grayscale-0 transition-all duration-1000"
+                                alt="Ibu Aristiyani N.H.P">
+                        </div>
+                        <div class="pt-4 text-center">
+                            <h3 class="text-2xl font-space font-black mb-1">Ibu Aristiyani N.H.P</h3>
+                            <p class="bg-[#FFDE4D] border-2 border-black inline-block text-[11px] font-space font-black uppercase tracking-widest px-3 py-1 shadow-[2px_2px_0px_#000]"
+                                data-translate="guru_role">Wali Kelas Kesayangan</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <!-- Notepad Paper Style with margin ring binders -->
+                    <div
+                        class="bg-white p-8 pl-14 md:p-12 md:pl-18 border-4 border-black shadow-[8px_8px_0px_#000] relative rotate-[1.5deg]">
+
+                        <!-- Loose-leaf binder loops on the left edge -->
+                        <div
+                            class="absolute left-3 top-4 bottom-4 flex flex-col justify-between py-6 pointer-events-none select-none">
+                            <div
+                                class="w-4 h-4 bg-[#FF8B94] border-2 border-black rounded-full shadow-[inset_1.5px_1.5px_0px_rgba(0,0,0,0.3)]">
+                            </div>
+                            <div
+                                class="w-4 h-4 bg-[#FF8B94] border-2 border-black rounded-full shadow-[inset_1.5px_1.5px_0px_rgba(0,0,0,0.3)]">
+                            </div>
+                            <div
+                                class="w-4 h-4 bg-[#FF8B94] border-2 border-black rounded-full shadow-[inset_1.5px_1.5px_0px_rgba(0,0,0,0.3)]">
+                            </div>
+                            <div
+                                class="w-4 h-4 bg-[#FF8B94] border-2 border-black rounded-full shadow-[inset_1.5px_1.5px_0px_rgba(0,0,0,0.3)]">
+                            </div>
+                            <div
+                                class="w-4 h-4 bg-[#FF8B94] border-2 border-black rounded-full shadow-[inset_1.5px_1.5px_0px_rgba(0,0,0,0.3)]">
+                            </div>
+                            <div
+                                class="w-4 h-4 bg-[#FF8B94] border-2 border-black rounded-full shadow-[inset_1.5px_1.5px_0px_rgba(0,0,0,0.3)]">
+                            </div>
+                        </div>
+
+                        <div class="absolute -top-6 -left-4 bg-[#FFDE4D] border-2 border-black font-space font-black text-sm px-4 py-2 shadow-[3px_3px_0px_#000] rotate-[-5deg]"
+                            data-translate="guru_title">
+                            OUR GUIDE 👑
+                        </div>
+                        <span class="text-8xl text-black/10 absolute top-4 right-8 font-black font-mono">”</span>
+                        <h2 class="text-3xl font-space font-black mb-6 text-black" data-translate="guru_thanks">Terima
+                            Kasih, <span
+                                class="bg-[#FF9F29] px-2 border-2 border-black shadow-[2px_2px_0px_#000]">Ibu.</span>
+                        </h2>
+                        <div class="space-y-4 text-black leading-loose font-space font-medium text-sm md:text-base">
+                            <p data-translate="guru_text_1">Terima kasih Ibu Aris atas segala bimbingan, ilmu, dan
+                                kesabaran yang telah diberikan kepada kami semua selama ini.</p>
+                            <p data-translate="guru_text_2">Kami sangat bersyukur memiliki wali kelas seperti Ibu yang
+                                selalu membimbing kami dengan hati.</p>
+                        </div>
+                        <div class="mt-10 flex items-center gap-4">
+                            <div class="h-1 w-12 bg-black"></div>
+                            <span
+                                class="text-xs font-space font-black uppercase tracking-wider bg-[#38E54D] border border-black px-3 py-1 shadow-[2px_2px_0px_#000]"
+                                data-translate="guru_regards">Salam Hormat, Seluruh Siswa IX H</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. STRUKTUR KELAS -->
+        <section id="struktur" class="py-24 px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-20 reveal">
+                    <h2 class="inline-block text-4xl md:text-6xl font-space font-black uppercase mb-4 bg-[#FFDE4D] border-4 border-black px-6 py-2 shadow-[6px_6px_0px_#000] rotate-[-1deg]"
+                        data-translate="struktur_title">
+                        The <span
+                            class="bg-[#C084FC] text-white px-2 border-2 border-black shadow-[2px_2px_0px_#000]">Backbone</span>
+                    </h2>
+                </div>
+
+                <div class="grid gap-4">
+                    <div
+                        class="achieve-box p-6 flex justify-between items-center bg-white hover:bg-[#C084FC] transition reveal rotate-[0.5deg]">
+                        <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-6">
+                            <span
+                                class="font-space font-black text-black bg-[#FFDE4D] border-2 border-black px-3 py-1 shadow-[2px_2px_0px_#000] text-xs w-fit">KETUA
+                                KELAS</span>
+                            <h4 class="text-sm md:text-xl font-space font-black text-black uppercase"
+                                data-translate="role_ketua">M. Raditiya Arafah (Arab)</h4>
+                        </div>
+                    </div>
+                    <div
+                        class="achieve-box p-6 flex justify-between items-center bg-white hover:bg-[#38E54D] transition reveal rotate-[-0.5deg]">
+                        <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-6">
+                            <span
+                                class="font-space font-black text-black bg-[#FF8B94] border-2 border-black px-3 py-1 shadow-[2px_2px_0px_#000] text-xs w-fit">WAKIL
+                                KETUA</span>
+                            <h4 class="text-sm md:text-xl font-space font-black text-black uppercase"
+                                data-translate="role_wakil">Andi Wibowo</h4>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="achieve-box p-6 bg-white hover:bg-[#2192FF] hover:text-white transition reveal">
+                            <span
+                                class="font-space font-black text-black bg-[#38E54D] border-2 border-black px-3 py-1 shadow-[2px_2px_0px_#000] text-[10px] block w-fit mb-3">SEKRETARIS</span>
+                            <h4 class="text-base font-space font-black uppercase" data-translate="role_sekretaris">
+                                Pretty Agustin Telaumbanua & Robbiansyah</h4>
+                        </div>
+                        <div class="achieve-box p-6 bg-white hover:bg-[#FF9F29] transition reveal">
+                            <span
+                                class="font-space font-black text-black bg-[#C084FC] border-2 border-black px-3 py-1 shadow-[2px_2px_0px_#000] text-[10px] block w-fit mb-3">BENDAHARA</span>
+                            <h4 class="text-base font-space font-black uppercase" data-translate="role_bendahara">
+                                Chen Cialing Mei</h4>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+                        <div class="achieve-box p-4 bg-white hover:bg-[#FFDE4D] transition reveal text-center">
+                            <p class="font-mono text-[9px] font-black uppercase mb-1 opacity-60">KEAMANAN</p>
+                            <h4 class="text-xs md:text-sm font-space font-black uppercase">Fatur Rozaq D.L</h4>
+                        </div>
+                        <div class="achieve-box p-4 bg-white hover:bg-[#FF8B94] transition reveal text-center">
+                            <p class="font-mono text-[9px] font-black uppercase mb-1 opacity-60">KEBERSIHAN</p>
+                            <h4 class="text-xs md:text-sm font-space font-black uppercase">Mima Masturoh & Renata Sandra
+                                Sinaga</h4>
+                        </div>
+                    </div>
+
+                    <!-- Motto Box -->
+                    <div
+                        class="relative p-10 bg-[#FF4A4A] text-black border-4 border-black shadow-[8px_8px_0px_#000] rotate-[-0.5deg] mt-8 overflow-hidden reveal">
+                        <div
+                            class="absolute -right-10 -bottom-10 font-space text-[150px] font-black opacity-10 pointer-events-none select-none">
+                            九</div>
+                        <div class="relative z-10">
+                            <span
+                                class="bg-[#FFDE4D] text-black border-2 border-black inline-block text-[10px] font-space font-black uppercase tracking-[0.4em] mb-4 px-2 py-1 shadow-[2px_2px_0px_#000]"
+                                data-translate="motto_label">Class Motto</span>
+                            <h3 class="text-4xl md:text-5xl font-space font-black uppercase leading-none"
+                                data-translate="motto_text">Solidarity <br>Above All</h3>
+                            <p class="mt-6 text-sm md:text-lg font-space font-bold border-t-2 border-black pt-4 italic"
+                                data-translate="motto_sub">"Bukan sekadar teman sekelas, tapi keluarga besar."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ROSTER SISWA -->
+        <section id="roster" class="py-24 px-6 bg-[#38E54D] border-t-4 border-b-4 border-black">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-center md:items-end mb-16 reveal gap-6">
+                    <div>
+                        <h2 class="text-4xl md:text-6xl font-space font-black uppercase bg-white border-4 border-black px-6 py-2 shadow-[6px_6px_0px_#000] inline-block rotate-[-1deg]"
+                            data-translate="roster_title">Daftar Siswa</h2>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="font-space text-6xl font-black opacity-20 hidden md:block">名簿</div>
+                    </div>
+                </div>
+
+                <div class="member-grid" id="member-container">
+                    <!-- Injected via JavaScript -->
+                </div>
+
+                <div class="mt-16 text-center reveal">
+                    <button onclick="openAddMemberModal()"
+                        class="bg-white border-4 border-black px-8 py-4 font-black shadow-[8px_8px_0px_#000] hover:translate-x-[-3px] hover:translate-y-[-3px] transition-all uppercase text-lg">
+                        Tambah Siswa Baru +
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ALBUM GALERI -->
+        <section id="album" class="py-24 px-6 bg-[#2192FF] border-b-4 border-black">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16 reveal flex flex-col items-center gap-6">
+                    <h2 class="text-4xl md:text-6xl font-space font-black uppercase mb-4 bg-[#FFDE4D] border-4 border-black px-6 py-2 shadow-[6px_6px_0px_#000] inline-block rotate-[1deg]"
+                        data-translate="album_title">Legacy Album</h2>
+                </div>
+
+                <div class="gallery-grid" id="gallery-container">
+                    <!-- Injected via JavaScript -->
+                </div>
+
+                <div class="mt-16 text-center reveal">
+                    <button onclick="openAddAlbumModal()"
+                        class="bg-white border-4 border-black px-8 py-4 font-black shadow-[8px_8px_0px_#000] hover:translate-x-[-3px] hover:translate-y-[-3px] transition-all uppercase text-lg">
+                        Tambah Foto Kenangan +
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5.5 COMMENTS SECTION -->
+        <section id="comments" class="py-24 px-6 bg-[#C084FC] border-b-4 border-black">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="text-4xl md:text-6xl font-space font-black uppercase mb-4 bg-white border-4 border-black px-6 py-2 shadow-[6px_6px_0px_#000] inline-block rotate-[-1deg]"
+                        data-translate="comments_title">
+                        Class Chatroom
+                    </h2>
+                    <p class="text-black font-space text-[12px] font-bold tracking-[0.3em] uppercase mt-2"
+                        data-translate="comments_sub">Tinggalkan pesan untuk kelas IX-H</p>
+                </div>
+
+                <div class="grid md:grid-cols-5 gap-8">
+                    <!-- Left: Comment Input Form -->
+                    <div class="md:col-span-2 reveal">
+                        <form id="comment-form"
+                            class="bg-white p-6 border-4 border-black shadow-[6px_6px_0px_#000] flex flex-col gap-4 sticky top-28 rotate-[-1deg]">
+                            <div class="flex flex-col gap-1">
+                                <label class="font-space font-black text-xs uppercase"
+                                    data-translate="comment_label_username">Username</label>
+                                <input type="text" id="comment-username"
+                                    class="bg-[#FDF6EB] border-3 border-black p-2.5 font-space font-bold text-sm focus:outline-none focus:bg-white"
+                                    placeholder="e.g. Budi_IXH" required>
+                            </div>
+                            <div class="flex flex-col gap-1">
+                                <label class="font-space font-black text-xs uppercase"
+                                    data-translate="comment_label_message">Pesan Anda</label>
+                                <textarea id="comment-message" rows="4"
+                                    class="bg-[#FDF6EB] border-3 border-black p-2.5 font-space font-bold text-sm focus:outline-none focus:bg-white resize-none"
+                                    placeholder="Write a comment..." required></textarea>
+                            </div>
+                            <button type="submit"
+                                class="bg-[#38E54D] text-black font-space font-black py-3.5 border-3 border-black shadow-[4px_4px_0px_#000] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_#000] transition-all flex items-center justify-center gap-2">
+                                <span data-translate="btn_send_comment">Send Message</span> ➔
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Right: Live Comment Feed -->
+                    <div class="md:col-span-3 flex flex-col gap-4 max-h-[520px] overflow-y-auto pr-2"
+                        id="comments-feed-container">
+                        <!-- Injected via JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. PENUTUP -->
+        <section class="py-32 px-6 text-center bg-[#FF9F29] border-b-4 border-black">
+            <div class="max-w-3xl mx-auto reveal">
+                <h2 class="text-5xl md:text-7xl font-space font-black mb-8 leading-none uppercase bg-white border-4 border-black py-4 shadow-[8px_8px_0px_#000] rotate-[-1deg]"
+                    data-translate="close_title">
+                    Akhir Dari Sebuah Awal.
+                </h2>
+                <p class="text-black text-lg md:text-xl leading-relaxed font-space font-bold bg-white border-3 border-black p-6 shadow-[5px_5px_0px_#000] mb-12"
+                    data-translate="close_desc">
+                    Waktu mungkin akan memisahkan raga kita, namun kenangan di kelas IX H akan selalu menetap. Setiap
+                    tawa, setiap konflik, dan setiap kemenangan adalah benang merah yang mengikat kita selamanya. Sampai
+                    bertemu di gerbang kesuksesan masing-masing, kawan.
+                </p>
+
+                <!-- Berkelas English Quote -->
+                <div
+                    class="py-10 border-t-4 border-b-4 border-black bg-white shadow-[6px_6px_0px_#000] rotate-[1deg] px-6">
+                    <p class="font-space font-black text-2xl md:text-3xl text-black leading-relaxed"
+                        data-translate="close_quote">
+                        "Great stories never end, they just turn into legacies. We were not just a class, we were an
+                        era."
+                    </p>
+                    <p
+                        class="text-black mt-6 font-mono text-sm tracking-widest font-black uppercase bg-[#FFDE4D] border border-black inline-block px-3 py-1 shadow-[2px_2px_0px_#000]">
+                        — The Ninth-H Collection</p>
+                </div>
+
+                <div
+                    class="font-jp text-3xl font-black text-black bg-[#FFDE4D] border-2 border-black inline-block px-6 py-2 shadow-[4px_4px_0px_#000] mt-16 rotate-[-2deg]">
+                    また会う日まで</div>
+            </div>
+        </section>
+
+        <!-- 7. FOOTER — Premium Credits Section -->
+        <footer class="pt-20 pb-12 border-t-4 border-black relative overflow-hidden bg-white">
+            <div
+                class="font-space text-[20vw] font-black opacity-[0.04] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none select-none">
+                九H</div>
+            <div class="relative z-10 max-w-3xl mx-auto px-6">
+
+                <!-- Title -->
+                <div class="text-center mb-10">
+                    <h4
+                        class="text-3xl font-space font-black mb-4 bg-[#FFDE4D] border-2 border-black inline-block px-4 py-2 shadow-[4px_4px_0px_#000]">
+                        IX H <span class="bg-[#FF8B94] px-1 border border-black shadow-[1px_1px_0px_#000]">LEGACY</span>
+                    </h4>
+                    <p class="text-black font-space font-bold text-xs tracking-wider uppercase bg-[#FDF6EB] border-2 border-black py-2 px-4 shadow-[3px_3px_0px_#000] inline-block"
+                        data-translate="footer_dev">IX-H Dibuat oleh BIBD STUDIO</p>
+                </div>
+
+                <!-- Dashed Divider -->
+                <div class="footer-divider my-8"></div>
+
+                <!-- DIBUAT OLEH Section -->
+                <div class="mb-10">
+                    <div class="text-center mb-5">
+                        <span
+                            class="bg-[#38E54D] text-black font-space font-black text-xs uppercase tracking-[0.3em] border-2 border-black px-4 py-1.5 shadow-[3px_3px_0px_#000] inline-block rotate-[-1deg]">Dibuat
+                            Oleh</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="footer-credit-card bg-[#FDF6EB]">
+                            <div class="text-2xl mb-1">🤖</div>
+                            <span class="font-space font-black text-sm text-black">Antigravity</span>
+                        </div>
+                        <div class="footer-credit-card bg-[#FDF6EB]">
+                            <div class="text-2xl mb-1">🎨</div>
+                            <span class="font-space font-black text-sm text-black">Figma UI</span>
+                        </div>
+                        <div class="footer-credit-card bg-[#FDF6EB]">
+                            <div class="text-2xl mb-1">💻</div>
+                            <span class="font-space font-black text-sm text-black">Visual Studio Code</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashed Divider -->
+                <div class="footer-divider my-8"></div>
+
+                <!-- LISENSI BY Section -->
+                <div class="mb-10">
+                    <div class="text-center mb-5">
+                        <span
+                            class="bg-[#C084FC] text-black font-space font-black text-xs uppercase tracking-[0.3em] border-2 border-black px-4 py-1.5 shadow-[3px_3px_0px_#000] inline-block rotate-[1deg]">Lisensi
+                            By</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="footer-credit-card bg-[#FDF6EB]">
+                            <div class="text-2xl mb-1">🐙</div>
+                            <span class="font-space font-black text-sm text-black">Git-hub</span>
+                        </div>
+                        <div class="footer-credit-card bg-[#FDF6EB]">
+                            <div class="text-2xl mb-1">🎬</div>
+                            <span class="font-space font-black text-sm text-black">BIBD STUDIO</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashed Divider -->
+                <div class="footer-divider my-8"></div>
+
+                <!-- Copyright -->
+                <p class="text-center font-mono text-[10px] text-black/50 tracking-wider">&copy; 2026 IX-H JEPUN LEGACY
+                    — ALL RIGHTS RESERVED</p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Modals for Add/Edit -->
+    <div id="form-modal" class="fixed inset-0 bg-black/80 z-[20000] hidden flex items-center justify-center p-4">
+        <div class="bg-white border-4 border-black p-6 shadow-[8px_8px_0px_#000] max-w-md w-full rotate-[-1deg]">
+            <h3 id="modal-title" class="text-2xl font-space font-black uppercase mb-4">Tambah Data</h3>
+            <form id="universal-form" class="flex flex-col gap-4">
+                <input type="hidden" id="edit-index">
+                <input type="hidden" id="form-type">
+                <div id="name-field" class="flex flex-col gap-1">
+                    <label class="font-space font-black text-xs uppercase">Nama / Label</label>
+                    <input type="text" id="input-name" class="bg-[#FDF6EB] border-3 border-black p-2 font-bold text-sm">
+                </div>
+                <div class="flex flex-col gap-1">
+                    <label class="font-space font-black text-xs uppercase">Pilih Foto (Galeri/Drive)</label>
+                    <input type="file" id="input-file" accept="image/*"
+                        class="bg-[#FDF6EB] border-3 border-black p-2 font-bold text-sm file:mr-4 file:py-1 file:px-4 file:border-0 file:text-xs file:font-black file:bg-neoYellow">
+                </div>
+                <div class="flex gap-2 mt-2">
+                    <button type="submit"
+                        class="flex-grow bg-[#38E54D] border-3 border-black font-black py-2 shadow-[3px_3px_0px_#000]">SIMPAN</button>
+                    <button type="button" onclick="closeFormModal()"
+                        class="flex-grow bg-neoRed text-white border-3 border-black font-black py-2 shadow-[3px_3px_0px_#000]">BATAL</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // --- 0. INITIALIZE USER ID EARLY ---
+        // Pindahkan ke paling atas agar tidak menyebabkan error saat render komentar
+        const myUserId = localStorage.getItem('ixh_user_id') || (() => { const id = Date.now().toString(36); localStorage.setItem('ixh_user_id', id); return id; })();
+
+        // --- 0. TRANSLATIONS DATA DICTIONARY ---
+        const translations = {
+            id: {
+                nav_guide: "Wali Kelas",
+                nav_struktur: "Struktur", // No change
+                nav_roster: "Siswa",
+                nav_album: "Kenangan",
+                hero_welcome_banner: "WELCOME TO",
+                hero_desc: "Selamat datang di IX-H dan saksikan perjalanan kami yang luar biasa, di mana setiap jiwa berkontribusi pada warisan yang kami bangun.",
+                hero_btn: "JELAJAHI DAFTAR SISWA ➔",
+                guru_title: "OUR GUIDE 👑",
+                guru_thanks: "Terima Kasih, <span class='bg-[#FF9F29] px-2 border-2 border-black shadow-[2px_2px_0px_#000]'>Ibu.</span>",
+                guru_text_1: "Terima kasih Ibu Aris atas segala bimbingan, ilmu, dan kesabaran yang telah diberikan kepada kami semua selama ini.",
+                guru_text_2: "Kami sangat bersyukur memiliki wali kelas seperti Ibu yang selalu membimbing kami dengan hati.",
+                guru_regards: "Salam Hormat, Seluruh Siswa IX H",
+                struktur_title: "The <span class='bg-[#C084FC] text-white px-2 border-2 border-black shadow-[2px_2px_0px_#000]'>Backbone</span>",
+                struktur_sub: "Struktur Organisasi Kelas",
+                motto_label: "Motto Kelas",
+                motto_text: "Solidaritas <br>Tanpa Batas",
+                motto_sub: "\"Bukan sekadar teman sekelas, tapi keluarga besar.\"",
+                roster_title: "Daftar Siswa",
+                album_title: "Album Kenangan",
+                comments_title: "Ruang Obrolan",
+                comments_sub: "Tinggalkan pesan untuk kelas IX-H",
+                comment_label_username: "Nama Anda",
+                comment_label_message: "Pesan Anda",
+                btn_send_comment: "Kirim",
+                close_title: "Akhir dari sebuah era",
+                footer_dev: "IX-H Dibuat oleh BIBD STUDIO",
+                role_ketua: "M.Raditiya Arafah (Arab)",
+                role_wakil: "Andi Wibowo",
+                role_sekretaris: "Pretty Agustin Telaumbanua & Robbiansyah",
+                role_bendahara: "Chen Cialing Mei"
+            },
+            ms: {
+                nav_guide: "Panduan Kami",
+                nav_prestasi: "Pencapaian",
+                nav_roster: "Pelajar",
+                nav_album: "Album",
+                hero_welcome_banner: "SELAMAT DATANG KE",
+                hero_desc: "Selamat datang ke IX-H dan saksikan perjalanan kami yang luar biasa, di mana setiap jiwa menyumbang kepada warisan yang kami bina.",
+                hero_btn: "TEROKAI SENARAI ➔", // No change
+                guru_role: "Guru Kelas Kesayangan",
+                guru_title: "PANDUAN KAMI 👑",
+                guru_thanks: "Terima Kasih, <span class='bg-[#FF9F29] px-2 border-2 border-black shadow-[2px_2px_0px_#000]'>Cikgu.</span>",
+                guru_text_1: "Terima kasih Ibu Aris atas segala bimbingan, ilmu, dan kesabaran yang telah diberikan kepada kami semua selama ini.",
+                guru_text_2: "Kami sangat bersyukur memiliki wali kelas seperti Ibu yang selalu membimbing kami dengan hati.",
+                guru_regards: "Salam Hormat, Semua Pelajar IX H",
+                prestasi_title: "Dinding <span class='bg-[#C084FC] text-white px-2 border-2 border-black shadow-[2px_2px_0px_#000]'>Kegemilangan</span>",
+                prestasi_sub: "Rekod Pencapaian IX H Jepun",
+                prestasi_1: "Juara 1 Pertandingan Videografi",
+                prestasi_2: "Juara 1 Pertandingan Fotografi",
+                prestasi_3: "Juara 1 Koir / Paduan Suara",
+                prestasi_4: "Juara 1 Tarik Tali",
+                prestasi_5: "Juara 1 Pertandingan Pinglon",
+                prestasi_6: "Juara 1 Pertandingan Free Fire",
+                prestasi_7: "Juara 2 LKBB Antara Kelas",
+                prestasi_8: "Harapan 3 Pertandingan Kaligrafi",
+                prestasi_9: "Juara 3 Pertandingan Deklamasi Puisi",
+                prestasi_highlight_title: "Pencapaian Utama",
+                prestasi_highlight_body: "Juara Umum <br>HUT RI-80",
+                prestasi_highlight_quote: "\"Sejarah emas yang akan sentiasa kita ceritakan.\"",
+                roster_title: "Senarai Pelajar", // No change
+                album_title: "Album Warisan",
+                comments_title: "Sembang Kelas",
+                comments_sub: "Tinggalkan pesanan untuk kelas IX-H",
+                comment_label_username: "Username / Nama",
+                comment_label_message: "Pesanan Anda",
+                btn_send_comment: "Hantar Pesanan",
+                close_title: "Akhir dari sebuah era",
+                footer_dev: "IX-H Dibuat oleh BIBD STUDIO"
+            },
+            en: {
+                nav_guide: "Our Guide",
+                nav_prestasi: "Achievements",
+                nav_roster: "Students",
+                nav_album: "Album",
+                hero_welcome_banner: "WELCOME TO",
+                hero_desc: "Welcome to IX-H and witness our journey beyond the ordinary, where every soul contributes to the legacy we build.",
+                hero_btn: "EXPLORE THE ROSTER ➔",
+                guru_role: "Beloved Homeroom Teacher",
+                guru_title: "OUR GUIDE 👑",
+                guru_thanks: "Thank You, <span class='bg-[#FF9F29] px-2 border-2 border-black shadow-[2px_2px_0px_#000]'>Ma'am.</span>",
+                guru_text_1: "Thank you Ibu Aris for all the guidance, knowledge, and patience you have given us all this time.",
+                guru_text_2: "We are very grateful to have a homeroom teacher like you who always guides us from the heart.",
+                guru_regards: "Warm Regards, All Students of IX H",
+                prestasi_title: "Wall of <span class='bg-[#C084FC] text-white px-2 border-2 border-black shadow-[2px_2px_0px_#000]'>Fame</span>",
+                prestasi_sub: "IX H Jepun Achievements Record",
+                prestasi_1: "1st Place in Videography Competition",
+                prestasi_2: "1st Place in Photography Competition",
+                prestasi_3: "1st Place in Choir Competition",
+                prestasi_4: "1st Place in Tug of War",
+                prestasi_5: "1st Place in Pinglon Competition",
+                prestasi_6: "1st Place in Free Fire Tournament",
+                prestasi_7: "2nd Place in Inter-class Marching (LKBB)",
+                prestasi_8: "3rd Runner-up in Calligraphy Competition",
+                prestasi_9: "3rd Place in Poetry Reading",
+                prestasi_highlight_title: "Ultimate Achievement",
+                prestasi_highlight_body: "Grand Champion <br>HUT RI-80",
+                prestasi_highlight_quote: "\"A golden history that we will always retell.\"",
+                roster_title: "The Roster", // No change
+                album_title: "Legacy Album",
+                comments_title: "Class Chatroom",
+                comments_sub: "Leave a message for Class IX-H",
+                comment_label_username: "Username",
+                comment_label_message: "Your Message",
+                btn_send_comment: "Send Message",
+                close_title: "The end of an era",
+                footer_dev: "IX-H Dibuat oleh BIBD STUDIO"
+            },
+            ar: {
+                nav_guide: "مرشدنا",
+                nav_prestasi: "الإنجازات",
+                nav_roster: "الطلاب",
+                nav_album: "الألبوم",
+                hero_welcome_banner: "مرحباً بكم في",
+                hero_desc: "مرحبًا بكم في IX-H واشهدوا رحلتنا غير العادية، حيث يساهم كل فرد في التراث الذي نبنيه.",
+                hero_btn: "استكشف القائمة ➔", // No change
+                guru_role: "معلم الصف المحبوب",
+                guru_title: "مرشدنا 👑",
+                guru_thanks: "شكراً لكِ، <span class='bg-[#FF9F29] px-2 border-2 border-black shadow-[2px_2px_0px_#000]'>يا أستاذة.</span>",
+                guru_text_1: "شكرًا لك أيتها المعلمة أريس على كل التوجيه والمعرفة والصبر الذي قدمته لنا طوال هذا الوقت.",
+                guru_text_2: "نحن ممتنون جدًا لوجود معلمة فصل مثلك توجهنا دائمًا من القلب.",
+                guru_regards: "مع خالص الاحترام، جميع طلاب IX H",
+                prestasi_title: "جدار <span class='bg-[#C084FC] text-white px-2 border-2 border-black shadow-[2px_2px_0px_#000]'>الشهرة</span>",
+                prestasi_sub: "سجل إنجازات الصف التاسع H",
+                prestasi_1: "المركز الأول في مسابقة تصوير الفيديو",
+                prestasi_2: "المركز الأول في مسابقة التصوير الفوتوغرافي",
+                prestasi_3: "المركز الأول في مسابقة الجوقة",
+                prestasi_4: "المركز الأول في مسابقة شد الحبل",
+                prestasi_5: "المركز الأول في مسابقة بينغلون",
+                prestasi_6: "المركز الأول في بطولة فري فاير",
+                prestasi_7: "المركز الثاني في مسابقة السير العسكري (LKBB)",
+                prestasi_8: "الوصيف الثالث في مسابقة الخط العربي",
+                prestasi_9: "المركز الثالث في قراءة الشعر",
+                prestasi_highlight_title: "الإنجاز الأسمى",
+                prestasi_highlight_body: "البطل العام <br>لعيد الاستقلال 80",
+                prestasi_highlight_quote: "\"تاريخ ذهبي سنظل نرويه دائماً.\"",
+                roster_title: "القائمة", // No change
+                album_title: "ألبوم الإرث",
+                comments_title: "غرفة دردشة الصف",
+                comments_sub: "اترك رسالة للصف IX-H",
+                comment_label_username: "اسم المستخدم",
+                comment_label_message: "رسالتك",
+                btn_send_comment: "إرسال الرسالة",
+                close_title: "نهاية حقبة",
+                footer_dev: "IX-H Dibuat oleh BIBD STUDIO"
+            },
+            ja: {
+                nav_guide: "ガイド",
+                nav_prestasi: "実績",
+                nav_roster: "生徒",
+                nav_album: "アルバム",
+                hero_welcome_banner: "ようこそ",
+                hero_desc: "IX-Hへようこそ。すべての魂が築き上げる遺産に貢献する、私たちの並外れた旅を目撃してください。",
+                hero_btn: "名簿を見る ➔", // No change
+                guru_role: "大好きな担任の先生",
+                guru_title: "私たちのガイド 👑",
+                guru_thanks: "先生、<span class='bg-[#FF9F29] px-2 border-2 border-black shadow-[2px_2px_0px_#000]'>ありがとうございます。</span>",
+                guru_text_1: "アリス先生、これまで私たちに与えてくださったすべての指導、知識、忍耐に感謝します。",
+                guru_text_2: "いつも心から私たちを導いてくれるあなたのような担任の先生がいてくれて、私たちはとても感謝しています。",
+                guru_regards: "敬意を込めて、IX Hの生徒一同",
+                prestasi_title: "栄誉の<span class='bg-[#C084FC] text-white px-2 border-2 border-black shadow-[2px_2px_0px_#000]'>殿堂</span>",
+                prestasi_sub: "IX H 日本 実績の記録",
+                prestasi_1: "ビデオ制作コンテスト 第1位",
+                prestasi_2: "写真コンテスト 第1位",
+                prestasi_3: "合唱コンテスト 第1位",
+                prestasi_4: "綱引き大会 第1位",
+                prestasi_5: "ピングロン大会 第1位",
+                prestasi_6: "Free Fireトーナメント 第1位",
+                prestasi_7: "クラス対抗行進大会 (LKBB) 第2位",
+                prestasi_8: "カリグラフィー大会 佳作3位",
+                prestasi_9: "詩の朗読大会 第3位",
+                prestasi_highlight_title: "最高の成果",
+                prestasi_highlight_body: "総合優勝 <br>HUT RI-80",
+                prestasi_highlight_quote: "\"私たちが語り継ぐ黄金の歴史。\"",
+                roster_title: "名簿", // No change
+                album_title: "遺産アルバム",
+                comments_title: "クラスのチャットルーム",
+                comments_sub: "IX-Hのクラスへメッセージを残す",
+                comment_label_username: "ユーザー名",
+                comment_label_message: "メッセージ",
+                btn_send_comment: "メッセージを送る",
+                close_title: "時代の終わり",
+                footer_dev: "IX-H Dibuat oleh BIBD STUDIO"
+            },
+            ko: {
+                nav_guide: "가이드",
+                nav_prestasi: "업적",
+                nav_roster: "학생",
+                nav_album: "앨범",
+                hero_welcome_banner: "환영합니다",
+                hero_desc: "IX-H에 오신 것을 환영하며, 모든 영혼이 우리가 쌓아 올린 유산에 기여하는 특별한 여정을 목격하십시오.",
+                hero_btn: "명단 둘러보기 ➔", // No change
+                guru_role: "사랑하는 담임 선생님",
+                guru_title: "우리의 지도자 👑",
+                guru_thanks: "선생님, <span class='bg-[#FF9F29] px-2 border-2 border-black shadow-[2px_2px_0px_#000]'>감사합니다.</span>",
+                guru_text_1: "그동안 저희 모두에게 베풀어 주신 모든 지도와 지식, 인내에 대해 아리스 선생님께 감사드립니다.",
+                guru_text_2: "항상 마음으로 저희를 이끌어 주시는 선생님과 같은 담임 선생님이 계셔서 정말 감사합니다.",
+                guru_regards: "존경을 담아, IX H 학생 일동",
+                prestasi_title: "명예의 <span class='bg-[#C084FC] text-white px-2 border-2 border-black shadow-[2px_2px_0px_#000]'>전당</span>",
+                prestasi_sub: "IX H 제푼 업적 기록",
+                prestasi_1: "비디오그래피 대회 1위",
+                prestasi_2: "사진 대회 1위",
+                prestasi_3: "합창 대회 1위",
+                prestasi_4: "줄다리기 대회 1위",
+                prestasi_5: "핑론 대회 1위",
+                prestasi_6: "프리파이어 토너먼트 1위",
+                prestasi_7: "학급 대항 행진 대회 (LKBB) 2위",
+                prestasi_8: "서예 대회 장려상 3위",
+                prestasi_9: "시 낭송 대회 3위",
+                prestasi_highlight_title: "최고의 업적",
+                prestasi_highlight_body: "종합 우승 <br>HUT RI-80",
+                prestasi_highlight_quote: "\"우리가 언제나 이야기할 황금빛 역사.\"",
+                roster_title: "명단", // No change
+                album_title: "레거시 앨범",
+                comments_title: "학급 채팅방",
+                comments_sub: "IX-H 학급에 메시지 남기기",
+                comment_label_username: "사용자 이름",
+                comment_label_message: "메시지 입력",
+                btn_send_comment: "메시지 보내기",
+                close_title: "시대의 끝",
+                footer_dev: "IX-H Dibuat oleh BIBD STUDIO"
+            },
+            zh: {
+                nav_guide: "导师",
+                nav_prestasi: "成就",
+                nav_roster: "学生",
+                nav_album: "相册",
+                hero_welcome_banner: "欢迎来到",
+                hero_desc: "欢迎来到 IX-H 并见证我们超越平凡的旅程，在这里，每一个灵魂都在为我们建立的遗产做出贡献。",
+                hero_btn: "探索名册 ➔", // No change
+                guru_role: "亲爱的班主任",
+                guru_title: "我们的导师 👑",
+                guru_thanks: "谢谢您，<span class='bg-[#FF9F29] px-2 border-2 border-black shadow-[2px_2px_0px_#000]'>老师。</span>",
+                guru_text_1: "感谢 Aris 老师这段时间以来对我们大家的所有指导、知识和耐心。",
+                guru_text_2: "我们非常感激能有像您这样总是全心全意指导我们的班主任。",
+                guru_regards: "致以崇高的敬意，IX H全体学生",
+                prestasi_title: "名人<span class='bg-[#C084FC] text-white px-2 border-2 border-black shadow-[2px_2px_0px_#000]'>堂</span>",
+                prestasi_sub: "IX H Jepun 荣誉记录",
+                prestasi_1: "摄像比赛第一名",
+                prestasi_2: "摄影比赛第一名",
+                prestasi_3: "合唱比赛第一名",
+                prestasi_4: "拔河比赛第一名",
+                prestasi_5: "平隆比赛第一名",
+                prestasi_6: "Free Fire 电子竞技比赛第一名",
+                prestasi_7: "班级队列比赛（LKBB）第二名",
+                prestasi_8: "书法比赛优胜奖第三名",
+                prestasi_9: "朗诵诗歌比赛第三名",
+                prestasi_highlight_title: "最高荣誉",
+                prestasi_highlight_body: "总冠军 <br>HUT RI-80",
+                prestasi_highlight_quote: "\"我们将永远传颂的黄金历史。\"",
+                roster_title: "名册", // No change
+                album_title: "遗产相册",
+                comments_title: "班级留言板",
+                comments_sub: "给 IX-H 班级留言",
+                comment_label_username: "用户名",
+                comment_label_message: "您的留言",
+                btn_send_comment: "发送留言",
+                close_title: "一个时代的结束",
+                footer_dev: "IX-H Dibuat oleh BIBD STUDIO"
+            }
+        };
+
+        // --- 0.5 RETRO UI SOUND GENERATOR (WEB AUDIO API SYNTH) ---
+        let audioCtx = null;
+        function playRetroClick() {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = 'sine'; // Retro sine wave beep/pop
+                osc.frequency.setValueAtTime(550, audioCtx.currentTime); // Pitch start
+                osc.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.08); // Pitch slide down
+
+                gain.gain.setValueAtTime(0.06, audioCtx.currentTime); // Low volume pop
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08); // Quick decay
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.08);
+            } catch (e) {
+                console.warn("Web Audio pop blocked or not supported", e);
+            }
+        }
+
+        // Attach pop sounds globally to all interactive elements
+        document.addEventListener('click', (e) => {
+            const target = e.target.closest('a, button, input[type="submit"], [role="button"], #animated-title span');
+            if (target) {
+                playRetroClick();
+            }
+        });
+
+        // --- 1. GENERATE SISWA 1-43 AS COLLECTIBLE TRADING CARDS ---
+        const memberContainer = document.getElementById('member-container');
+        const galleryContainer = document.getElementById('gallery-container');
+
+        // Array Utama untuk Data (Hanya tulis sekali di sini)
+        const studentImageUrls = [
+            "https://lh3.googleusercontent.com/d/1EkWRkVad2jaBF9DUpJNvQbcKDeLUOb2C",
+            "https://lh3.googleusercontent.com/d/1NKSn0ueOxe0FvjdKUX3qIft0Y14zpGUM",
+            "https://lh3.googleusercontent.com/d/1aCKKdlmaCxosD9_adq2IhUanddXhUm4e",
+            "https://lh3.googleusercontent.com/d/1xb_tCDLPMst_-ncZclrtA6yryEN8jgpA",
+            "https://lh3.googleusercontent.com/d/1eMGX3b4bzYMasjBua5MiFZmDHDHkBXQX",
+            "https://lh3.googleusercontent.com/d/1Z7dGbiwUx-xaTxcfs2IqG6_62CPaiqQg",
+            "https://lh3.googleusercontent.com/d/1FMXi-oJAxHpeDe2fvtX7jRTX1Aw7CEX4",
+            "https://lh3.googleusercontent.com/d/15u6FXwHH6xD6YbXTIaFjgA3-l0xYwoE7",
+            "https://lh3.googleusercontent.com/d/1YEdR9Adsi9TUBOEnL1zqF79s7nhraqWq",
+            "https://lh3.googleusercontent.com/d/1Bli3Q_ZywQ0ZLOFsCRck_Rxuq6Ev4TfT",
+            "https://lh3.googleusercontent.com/d/1ABUd1N53kQzZoAvjGhRalbGB8i6ZCCJG",
+            "https://lh3.googleusercontent.com/d/1T32BgVyycocIL1Mz5_AwEE3BJsxE2mRc",
+            "https://lh3.googleusercontent.com/d/18WV-TERCO4fC4jl_DLDt02Gn4cKVXpUf",
+            "https://lh3.googleusercontent.com/d/19oSE5FgEtqTUnxslW_U5N8whg1ltK1p7",
+            "https://lh3.googleusercontent.com/d/1KT38RyFE0YNQVgoqWdxR5pu_XTdybtJn",
+            "https://lh3.googleusercontent.com/d/1xH-V3DEgRbcTWm6Bezo0eh_KxQHaJrn7",
+            "https://lh3.googleusercontent.com/d/1AfQTn3BqW08flgCaG-nPN9KnfEnRnC5-",
+            "https://lh3.googleusercontent.com/d/1kxZ23MPpiCPvVd5UfqA52yV3TJsxF3kU",
+            "https://lh3.googleusercontent.com/d/1cKLvtEKMpfbt7ubVJNG0_j_urYQxj6qG",
+            "https://lh3.googleusercontent.com/d/14yJ2CrG-bj-oightW_vCFwVUpLy11_tN",
+            "https://lh3.googleusercontent.com/d/1MaIIgcaKfHhVL4_a5ZcVmJqhkshXrbsV",
+            "https://lh3.googleusercontent.com/d/1D6QwDWkM6QTRG4122RaPC7sercxs9IgL",
+            "https://lh3.googleusercontent.com/d/1-ihQKKFtU5zkAWa7Fh0yvRtFJwjPKBFw",
+            "https://lh3.googleusercontent.com/d/1PzRhgAYJkHdSmJQolDGhVLArcH2NLszL",
+            "https://lh3.googleusercontent.com/d/1IoLNbk-jMS6RVlGZHr5O3oiwADBW2QlB",
+            "https://lh3.googleusercontent.com/d/1E-upp-f3_sm2R9pEXe62AYoSY9SyZF5i",
+            "https://lh3.googleusercontent.com/d/17MLVaEnMCmWsgZf1xkUgiouDdZL6McWm",
+            "https://lh3.googleusercontent.com/d/1GbE-xGXvBcOWx2oJXlLUKtNegYaUpSN0",
+            "https://lh3.googleusercontent.com/d/1-o6Y3tiibqOcsf32rV5Cpz--LZD9CDXR",
+            "https://lh3.googleusercontent.com/d/1HCOTYdAQN1f3heTpqahmyOK8sau3R5L6",
+            "https://lh3.googleusercontent.com/d/1OInwC4A0t_eIzTfICvp_cdW9BCBPyETk",
+            "https://lh3.googleusercontent.com/d/1Zx-IA-170C7dmcNGboc3LkicuX0CFCBA",
+            "https://lh3.googleusercontent.com/d/1JsjyA9Z3KRwEpnWk8m4LRRUAz53Rr1VU",
+            "https://lh3.googleusercontent.com/d/1lBjSmbGPvsYNytQ6ucz1XMNuFn4IlnDo",
+            "https://lh3.googleusercontent.com/d/1CAX70l2_x8grZgsAKocn7piDZFL85Z0C",
+            "https://lh3.googleusercontent.com/d/1_QPOHxG1k6h5xMXIjcmWbkal7UM07odi",
+            "https://lh3.googleusercontent.com/d/1JquwEprmA3gWns4lhRXsPfQ3naQUmuyH",
+            "https://lh3.googleusercontent.com/d/1B-ot2-FncK1zNTXDMJTUScrKztzBnVp6"
+        ];
+
+        const galleryImageIds = [
+            "1TMd8yP08p8LW6KbP2hSYg7rbK1Kygm2T",
+            "1awcLEf0uL-nL8L8SnHUqLjUE_ShdWZR7",
+            "15lYMACWmkImxN5hy75Nrv7DsDQSU_XOp",
+            "1d6LywqnPKQ2U5Q10VXwneBefcZ0XvXyU",
+            "1Wu9A7YifMuuYaKka3vN5RR8HP7u8aqrP",
+            "1er8FiNFn1PYTPxkc44rwZQ9S0vfeqBM1",
+            "1DLilrdBNRTpiwVVQJE2fAUw3qFTJC5zX",
+            "125Y_WW-vaRV9auTerfkwVTYnMkhIMwrU",
+            "1r3uyNupyitdWBZmmdeSHOzbkCJgFAbo5",
+            "1agmhOPBzMKCiRTJl3ZVYZY0uJkCywPI7",
+            "1h2itaDpYXu6qPywfEGKfIlpKexQO8INB",
+            "151i-ezIi9Xh6ApTN4PFmMb75gHtsk3O9",
+            "1iz4a00lKKWAHIYRUhuEvFckImumRTggN",
+            "1sEQNICa9B3gA6eiSoAoq3i4ATj3kRtYo",
+            "1xw77YI5OkmkWamhLvYOROO9JDEDEoWX5",
+            "1oMOqJzfjLm_URvCXQ_BRRs0cVvDO27bt",
+            "1yZpYKHFd955qE1PvrdZrsfhLCtsMveUf",
+            "1-VRluHXn73KAbdLWEk3enj_sdbgMGXzw",
+            "14AnQEvjZK4An5AmM_u6tZ4TrkmreQr66",
+            "1AAJWpiMD09IfsijpN1S9ifbgxxKEAIMm",
+            "1lxTO7LT1AmfF2q-DaDmEKbgnw_-Ioh6x",
+            "1CDrmfPzKyPKvepLR5Cm_QeHoTw7zBQc6",
+            "1saulxzqWO7iyCy1lX5CaedYpHdIrLd02",
+            "1rGqV2FZa41cSXryQUOYFs-6eYUAeEMfl",
+            "16a6gOMG9FR4Tldvj-oMyF3G59-MA6p1b",
+            "1-qPJNGrbAs8enz-75XupQ-syqhilt3dc",
+            "1s2dKphrNjvpKLD7jZ2vErTDUW7EgamOr",
+            "1s-p_UKj4M9SU0MuMxjeZr7ZOd-vO6y-1",
+            "1Ol4vuLHJ5UcEc_0bnpktdyvv_tHf60r6",
+            "1lr1rc15FBXyi2GH6JWyjqS_IwIddjR7p",
+            "1tV5J5mVPii9YYwFVggoc2JWePlCJwxHb",
+            "1hK0szQRjAubz-6ggBX4McUwBPAPooh5t",
+            "1LWllrqfOT77S0sLpgQHSEe8FC3oJivBP",
+            "1KwlNSJmJVMyKmcerYJAMlWZ9ZyjiE9SG",
+            "1aHaopkSntXDQQnLGjsHVNlKauexTpWFx",
+            "1eMGccaS7ecTj6pWrvPYRFmJa0sCmnasb",
+            "1TG8NT0MMZJLKXbqo7yOO91Fcv3lauFS2",
+            "18DGphuegRpVAxdvvJ8Uo_loSGTMwYIDw",
+            "12z3bd7wlUxdziuBSWNdM21bTfjR3yVlv",
+            "11P7SVsysyT4SUUBto4_y-HMXTuzUlDVe",
+            "1yOt9JC5vaNOt5GRopoLHWowol178XrMT",
+            "1Bvf0TEViJBkVHs7Y8aVXRd1_kaL7LMsB",
+            "1jmFqOGi1TfiM_Aa9n9I0mIyG53CZom-b",
+            "1WSVwGGIT_liuHoPwUjzX8vXDInaNwx7T",
+            "1A2YuHuvyeLZG1fEdSNGxobn8rXNlAi37",
+            "1JFLj4X_ID8HoM2aNyxzsN_Rxzyf0qdl0",
+            "1rvP0BgC_AnWl-dasXi2PZhP5oarnItPo",
+            "1GvFXNxeVz8LEAnwBwN2_KGekt7rKcQgJ",
+            "1cYxviiJCThlMc-QMhN0ZsCHQMq_nQvpa",
+            "1SMGkdW_Of8BHZNt-oFK5pxtfAsGxaP_A",
+            "1uhlTTnc8w2cwdCW-9Se9NRkGSpED4TOK",
+            "1qIcbET7pGWC2RbNx5KanBGAWaF-MkN6p",
+            "1QRxTYwHuDIq7WQcCtxOekbjhdm6paj4a",
+            "1ATHnre74wvv1XlXwIOTVG442YEO1mqwH",
+            "1PGc140otl22gkoaDRiW5wbd1sZmFqRIr",
+            "10Tm7DWuzIruhoqTH6VZajXERQYv2fGtk",
+            "1zizDzmz6-GqwgjEeCwVF5LWJFKNFq4DG",
+            "1AycaR-pGuUHuzWeldc75h7aP0Zu_o857",
+            "1M_7hFH5rqbEfIfeN5ywcUvhTahqdjuWc",
+            "1tpw7LwMDOBENiV-aVG4H78Gu18Yt58Pv",
+            "1fNCyF5PKLs1zxdHKzM8pQGc-YVu6MXwZ",
+            "1C4VMQqghH2cZdmyzWZt-u_vXrxSMbET2",
+            "1PWDLaLl6Jm_iDIagJmnfgXOFI0BY80Ly",
+            "1oO4d9mz8vIWS3M5dCXdhxnTZni_L3BM8",
+            "1vDC9Haky36085JiiWsN2O6KEX7jF1-vq",
+            "1aGMtcQrRs0zkAKWz6nH6ADOCwyHLKjd1",
+            "1ul6dL3RlLe4levE31zLlvCCiSY1H-zXK",
+            "11AMxyKopfwcGYFI9yZheHwG3DE1K7jM1",
+            "1_ZZxyUVBeV7dVFVOZHFCP1JizwZ076Yu",
+            "1L_wE7xmVT8GVVeD2h9nggpm-PTwMKKY0",
+            "1aHME4_p3MPPrOPLZkvF3sQs4CFVVQBpG",
+            "1nA6xwgvPij7u1aEDp3XBBQuVoBl0FWzx",
+            "1uoVhyLuM3GlltNJkVVfBz2YxkVZPYnoE",
+            "1kIbf9dAtYjcPD-wxlcYxKEK6ajDoA7ca",
+            "1EXju5Ez4_OUylAT0L4dpL_Sob9s39_Ia"
+        ];
+
+        // --- LOCAL STORAGE DATA SYNC ---
+        let localMembers = JSON.parse(localStorage.getItem('ixh_members')) || [];
+        let localAlbum = JSON.parse(localStorage.getItem('ixh_album')) || [];
+
+        // --- RENDERERS ---
+        function openLightbox(src) {
+            const lb = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            img.src = src;
+            lb.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function renderRoster() {
+            memberContainer.innerHTML = '';
+            // Combine hardcoded with local
+            const allMembers = [...studentImageUrls.map((url, i) => ({ id: `hardcoded-${i}`, url, isHardcoded: true })), ...localMembers];
+
+            allMembers.forEach((member, i) => {
+                const card = document.createElement('div');
+                card.className = `member-card reveal group`;
+                card.style.backgroundColor = '#fcf4da';
+                card.style.borderColor = '#5d4037';
+                card.style.boxShadow = '6px 6px 0px #3e2723';
+
+                const memberUrl = (typeof member.url === 'string' && member.url.includes('drive.google.com')) ?
+                    `https://lh3.googleusercontent.com/d/${member.url.split('id=')[1]}` : member.url;
+
+                card.innerHTML = `
+                    <div class="flex flex-col h-full p-2 md:p-3 text-[#3e2723] font-serif uppercase relative">
+                        <div class="text-center font-black text-xl md:text-2xl tracking-[0.2em] mb-1 leading-none">WANTED</div>
+                        <div class="flex-grow overflow-hidden border-2 md:border-4 border-[#3e2723] bg-[#d2b48c] relative">
+                            <img src="${memberUrl}" class="member-img w-full h-full object-cover transition-all duration-500" alt="Wanted Student" loading="lazy">
+                            <div class="absolute bottom-1 right-1 bg-[#3e2723] text-[#fcf4da] text-[7px] px-1 font-mono uppercase opacity-70">
+                                IXH-M-0${i + 1}
+                            </div>
+                        </div>
+                        <div class="text-center mt-2 flex flex-col items-center">
+                            <div class="text-[7px] md:text-[9px] font-bold tracking-tighter opacity-80 leading-none">DEAD OR ALIVE</div>
+                            <div class="text-sm md:text-base font-black flex items-center gap-0.5">
+                                <span class="text-[10px] md:text-xs">฿</span>${(250000000 + (i * 3000000)).toLocaleString('id-ID')}-
+                            </div>
+                        </div>
+                    </div>
+                `;
+                memberContainer.appendChild(card);
+            });
+            initAnimations();
+        }
+
+        function renderAlbum() {
+            galleryContainer.innerHTML = '';
+            const allPhotos = [...galleryImageIds.map((id, i) => ({ id: `hardcoded-${i}`, url: `https://lh3.googleusercontent.com/d/${id}`, isHardcoded: true })), ...localAlbum];
+
+            allPhotos.forEach((photo, j) => {
+                const tilt = (Math.random() * 6 - 3).toFixed(1);
+                const item = document.createElement('div');
+                item.className = "gallery-item reveal group cursor-pointer relative";
+                item.style.transform = `rotate(${tilt}deg)`;
+                item.onclick = () => openLightbox(photo.url);
+
+                item.innerHTML = `
+                    <img src="${photo.url}" 
+                         class="w-full h-full object-cover border-2 border-black transition-all duration-500 group-hover:scale-110" 
+                         loading="lazy"
+                         onerror="this.src='https://picsum.photos/seed/error${j}/600/600'">
+                `;
+                galleryContainer.appendChild(item);
+            });
+            initAnimations();
+        }
+
+        // --- MODAL LOGIC ---
+        const formModal = document.getElementById('form-modal');
+        const universalForm = document.getElementById('universal-form');
+
+        function openAddMemberModal() {
+            document.getElementById('modal-title').textContent = "Tambah Siswa";
+            document.getElementById('form-type').value = "member";
+            document.getElementById('edit-index').value = "";
+            document.getElementById('name-field').style.display = "none";
+            universalForm.reset();
+            formModal.classList.remove('hidden');
+        }
+
+        function openAddAlbumModal() {
+            document.getElementById('modal-title').textContent = "Tambah Foto Album";
+            document.getElementById('form-type').value = "album";
+            document.getElementById('edit-index').value = "";
+            document.getElementById('name-field').style.display = "none";
+            universalForm.reset();
+            formModal.classList.remove('hidden');
+        }
+
+        function closeFormModal() { formModal.classList.add('hidden'); }
+
+        function getBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = error => reject(error);
+            });
+        }
+
+        universalForm.onsubmit = async (e) => {
+            e.preventDefault();
+            const type = document.getElementById('form-type').value;
+            const fileInput = document.getElementById('input-file');
+
+            if (fileInput.files.length === 0) return alert("Pilih foto terlebih dahulu!");
+
+            const base64 = await getBase64(fileInput.files[0]);
+
+            if (type === 'member') {
+                localMembers.push({ id: Date.now(), url: base64 });
+                localStorage.setItem('ixh_members', JSON.stringify(localMembers));
+                renderRoster();
+            } else {
+                localAlbum.push({ id: Date.now(), url: base64 });
+                localStorage.setItem('ixh_album', JSON.stringify(localAlbum));
+                renderAlbum();
+            }
+            universalForm.reset();
+            closeFormModal();
+        };
+
+        // --- 2.5 COMMENT SYSTEM CONTROLLER ---
+        const commentForm = document.getElementById('comment-form');
+        const commentUsernameInput = document.getElementById('comment-username');
+        const commentMessageInput = document.getElementById('comment-message');
+        const commentsFeedContainer = document.getElementById('comments-feed-container');
+
+        // Empty comments as requested
+        const defaultComments = [];
+
+        function loadComments() {
+            let comments = JSON.parse(localStorage.getItem('ixh_comments')) || [];
+            if (comments.length === 0 && localStorage.getItem('ixh_comments_init') !== 'true') {
+                comments = defaultComments;
+                localStorage.setItem('ixh_comments', JSON.stringify(comments));
+                localStorage.setItem('ixh_comments_init', 'true');
+            }
+            renderComments(comments);
+        }
+
+        function renderComments(comments) {
+            commentsFeedContainer.innerHTML = '';
+
+            if (comments.length === 0) {
+                return;
+            }
+
+            comments.slice().reverse().forEach((cmt, idx) => {
+                const commentCard = document.createElement('div');
+                const tilt = (idx % 2 === 0 ? 1 : -1) * (0.5 + Math.random() * 1).toFixed(1);
+                const badges = ['bg-[#FFDE4D]', 'bg-[#FF8B94]', 'bg-[#38E54D]', 'bg-[#2192FF]', 'bg-[#FF9F29]', 'bg-[#C084FC]'];
+                const badgeBg = badges[idx % badges.length];
+                const isOwner = cmt.userId === myUserId;
+
+                commentCard.className = `bg-white border-3 border-black p-5 shadow-[4px_4px_0px_#000] relative group transition-transform duration-200 hover:scale-[1.02]`;
+                commentCard.style.transform = `rotate(${tilt}deg)`;
+                commentCard.id = `comment-${comments.length - 1 - idx}`;
+
+                commentCard.innerHTML = `
+                    ${isOwner ? `
+                    <div class="absolute -top-2 -right-2 flex gap-1 z-10">
+                        <button onclick="editComment(${comments.length - 1 - idx})" class="bg-neoYellow border-2 border-black p-1 shadow-[2px_2px_0px_#000] text-[8px] font-black">EDIT</button>
+                        <button onclick="deleteComment(${comments.length - 1 - idx})" class="bg-neoRed text-white border-2 border-black p-1 shadow-[2px_2px_0px_#000] text-[8px] font-black">X</button>
+                    </div>` : ''}
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="${badgeBg} text-black border border-black font-space font-black text-xs px-2.5 py-0.5 shadow-[1.5px_1.5px_0px_#000]">
+                            @${cmt.username}
+                        </span>
+                        <span class="text-[9px] font-mono text-black/60">${cmt.timestamp}</span>
+                    </div>
+                    <div class="comment-content">
+                        <p class="font-space text-sm font-medium text-black break-words leading-relaxed">${cmt.message}</p>
+                    </div>
+                    <div class="comment-edit-area hidden mt-2">
+                        <textarea class="w-full bg-[#FDF6EB] border-2 border-black p-2 font-space text-sm font-bold resize-none">${cmt.message}</textarea>
+                        <div class="flex gap-2 mt-2">
+                            <button onclick="saveEdit(${comments.length - 1 - idx})" class="bg-[#38E54D] border-2 border-black px-2 py-1 text-[10px] font-black shadow-[2px_2px_0px_#000]">SIMPAN</button>
+                            <button onclick="cancelEdit(${comments.length - 1 - idx})" class="bg-neoRed text-white border-2 border-black px-2 py-1 text-[10px] font-black shadow-[2px_2px_0px_#000]">BATAL</button>
+                        </div>
+                    </div>
+                `;
+                commentsFeedContainer.appendChild(commentCard);
+            });
+        }
+
+        commentForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = commentUsernameInput.value.trim().replace(/\s+/g, '_');
+            const message = commentMessageInput.value.trim();
+
+            if (!username || !message) return;
+
+            const timestamp = new Date().toLocaleString('id-ID', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            const newComment = { username, message, timestamp, userId: myUserId };
+
+            let comments = JSON.parse(localStorage.getItem('ixh_comments')) || [];
+            comments.push(newComment);
+            localStorage.setItem('ixh_comments', JSON.stringify(comments));
+
+            renderComments(comments);
+            commentMessageInput.value = '';
+        });
+
+        window.deleteComment = (idx) => {
+            if (!confirm('Hapus komentar ini?')) return;
+            let comments = JSON.parse(localStorage.getItem('ixh_comments')) || [];
+            comments.splice(idx, 1);
+            localStorage.setItem('ixh_comments', JSON.stringify(comments));
+            renderComments(comments);
+        };
+
+        window.editComment = (idx) => {
+            const card = document.getElementById(`comment-${idx}`);
+            card.querySelector('.comment-content').classList.add('hidden');
+            card.querySelector('.comment-edit-area').classList.remove('hidden');
+        };
+
+        window.cancelEdit = (idx) => {
+            const card = document.getElementById(`comment-${idx}`);
+            card.querySelector('.comment-content').classList.remove('hidden');
+            card.querySelector('.comment-edit-area').classList.add('hidden');
+        };
+
+        window.saveEdit = (idx) => {
+            const card = document.getElementById(`comment-${idx}`);
+            const newMsg = card.querySelector('textarea').value.trim();
+            if (!newMsg) return;
+            let comments = JSON.parse(localStorage.getItem('ixh_comments')) || [];
+            comments[idx].message = newMsg;
+            localStorage.setItem('ixh_comments', JSON.stringify(comments));
+            renderComments(comments);
+        };
+
+        // --- 2.7 LANGUAGE SELECTOR SYSTEM ---
+        const langDropdown = document.getElementById('lang-dropdown');
+        const currentLangBtn = document.querySelector('#lang-selector button');
+
+        currentLangBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            langDropdown.classList.toggle('hidden');
+        });
+
+        document.addEventListener('click', () => {
+            langDropdown.classList.add('hidden');
+        });
+
+        function changeLanguage(lang, e) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            const dict = translations[lang];
+            if (!dict) return;
+
+            localStorage.setItem('ixh_lang', lang);
+            document.getElementById('current-lang').textContent = lang.toUpperCase();
+            langDropdown.classList.add('hidden');
+
+            // Translate elements
+            document.querySelectorAll('[data-translate]').forEach(el => {
+                const key = el.getAttribute('data-translate');
+                if (dict[key]) {
+                    el.innerHTML = dict[key];
+                }
+            });
+
+            // Update inputs placeholders
+            const usernameInput = document.getElementById('comment-username');
+            const commentInput = document.getElementById('comment-message');
+            if (usernameInput && commentInput) {
+                if (lang === 'ar') {
+                    usernameInput.placeholder = "مثال: بودي_9H";
+                    commentInput.placeholder = "اكتب تعليقاً هنا...";
+                } else if (lang === 'ja') {
+                    usernameInput.placeholder = "例：ブディ_9H";
+                    commentInput.placeholder = "ここにコメントを書き込んでください...";
+                } else if (lang === 'ko') {
+                    usernameInput.placeholder = "예: 부디_9H";
+                    commentInput.placeholder = "여기에 댓글을 작성하세요...";
+                } else if (lang === 'zh') {
+                    usernameInput.placeholder = "例如：小明_9H";
+                    commentInput.placeholder = "在此处写下您的留言...";
+                } else if (lang === 'ms') {
+                    usernameInput.placeholder = "contoh: Budi_IXH";
+                    commentInput.placeholder = "Tulis komen anda di sini...";
+                } else {
+                    usernameInput.placeholder = "e.g. Budi_IXH";
+                    commentInput.placeholder = "Write a comment...";
+                }
+            }
+        }
+
+        // --- 2.9 TITLE CHARACTER INITIALIZER ---
+        const titleEl = document.getElementById('animated-title');
+        const textToAnimate = "CLASS IX H";
+        titleEl.innerHTML = textToAnimate.split('').map(char => {
+            if (char === ' ') return `<span class="inline-block w-4 md:w-8">&nbsp;</span>`;
+            return `<span class="inline-block hover:text-[#FF4A4A]">${char}</span>`;
+        }).join('');
+
+        function animateTitle() {
+            gsap.fromTo("#animated-title span",
+                { y: 80, opacity: 0, scale: 0.5, rotate: -25 },
+                { y: 0, opacity: 1, scale: 1, rotate: 0, duration: 0.8, stagger: 0.08, ease: "back.out(2)" }
+            );
+        }
+
+        // --- 2.95 GATEKEEPER MATH CHALLENGE SYSTEM ---
+        function initGatekeeper() {
+            const gatekeeperForm = document.getElementById('gatekeeper-form');
+            const answerInput = document.getElementById('gatekeeper-answer');
+            const errorAlert = document.getElementById('gatekeeper-error');
+            const gatekeeperCard = document.getElementById('gatekeeper-card');
+
+            gatekeeperForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const ans = answerInput.value.trim();
+
+                if (ans === '0') {
+                    // Correct! Hide lock screen with GSAP
+                    if (window.gsap) {
+                        gsap.to("#gatekeeper", {
+                            y: -window.innerHeight - 100,
+                            opacity: 0,
+                            duration: 0.8,
+                            ease: "power4.inOut",
+                            onComplete: () => {
+                                document.getElementById('gatekeeper').style.display = 'none';
+                                startPreloader();
+                            }
+                        });
+                    } else {
+                        // Fallback jika library GSAP gagal load
+                        document.getElementById('gatekeeper').style.display = 'none';
+                        startPreloader();
+                    }
+                } else {
+                    // Incorrect! Shake the card and show warning message
+                    errorAlert.classList.remove('hidden');
+                    gatekeeperCard.classList.add('shake-element');
+
+                    // Clear answer input to let them try again
+                    answerInput.value = '';
+                    answerInput.focus();
+
+                    // Remove shake class after animation completes so it can be re-triggered
+                    setTimeout(() => {
+                        gatekeeperCard.classList.remove('shake-element');
+                    }, 400);
+                }
+            });
+        }
+
+        // --- 3. PRELOADER & GSAP SYSTEM LOGS BOOT ---
+        function startPreloader() {
+            let progress = 0;
+            const loaderBar = document.getElementById('loader-progress');
+            const logContainer = document.getElementById('loader-log-container');
+
+            const loaderLogs = [
+                "Initializing Legacy System v5.0...", // No change
+                "Connecting to IX-H database...", // No change
+                "Fetching student profiles (43 souls) and album memories...",
+                "Generating memories and class laughter...",
+                "Applying neobrutalist style guidelines...",
+                "Loading language settings and locales...",
+                "Class Spirit: 100% loaded.",
+                "Ready!"
+            ];
+
+            let logIndex = 0;
+            const logInterval = setInterval(() => {
+                if (logIndex < loaderLogs.length) {
+                    const newLog = document.createElement('div');
+                    newLog.textContent = `> ${loaderLogs[logIndex]}`;
+                    if (loaderLogs[logIndex].includes("loaded") || loaderLogs[logIndex] === "Ready!") {
+                        newLog.className = "text-[#38E54D] font-bold";
+                    }
+                    logContainer.appendChild(newLog);
+                    logIndex++;
+                } else {
+                    clearInterval(logInterval);
+                }
+            }, 200);
+
+            const interval = setInterval(() => {
+                progress += Math.random() * 20;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+
+                    // Final delay to read the Ready status
+                    setTimeout(() => {
+                        gsap.to("#loader", {
+                            opacity: 0,
+                            y: -100,
+                            duration: 0.6,
+                            ease: "power4.inOut",
+                            onComplete: () => {
+                                document.getElementById('loader').style.display = 'none';
+                                initAnimations();
+                                animateTitle();
+                            }
+                        });
+                    }, 500);
+                }
+                loaderBar.style.width = progress + "%";
+            }, 180);
+        }
+
+        window.addEventListener('load', () => {
+            // Load i18n and comments on boot
+            const savedLang = localStorage.getItem('ixh_lang') || 'id';
+            changeLanguage(savedLang);
+            loadComments();
+
+            renderRoster();
+            renderAlbum();
+
+            // Initialize Gatekeeper Challenge
+            initGatekeeper();
+        });
+
+        // --- 4. REVEAL LOGIC ---
+        function initAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.05 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+    </script>
+</body>
+
+</html>
